@@ -1,4 +1,4 @@
-namespace core;
+namespace distributed_membership_core;
 
 import std;
 

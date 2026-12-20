@@ -1,7 +1,7 @@
 namespace distributed_membership;
 
 import std;
-import .internal.core;
+import .internal.distributed_membership_core;
 
 struct ClusterConfig {
     members: i64 = 3,
@@ -25,7 +25,7 @@ fn change_members(cfg: ClusterConfig&, target_members: i64, acks: i64) -> Member
     if cfg.members <= 0 || target_members <= 0 || abs(target_members - cfg.members) != 1 {
         return MemberChange { ok: false, rc: 1, members: cfg.members, epoch: cfg.epoch };
     }
-    let q = core::quorum_of(cfg.members);
+    let q = distributed_membership_core::quorum_of(cfg.members);
     if acks < q {
         return MemberChange { ok: false, rc: 2, members: cfg.members, epoch: cfg.epoch };
     }
