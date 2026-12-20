@@ -1,6 +1,6 @@
 # k-distributed-membership
 
-K0790 · 成员变更协调 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0790 · 成员变更协调 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Raft 单节点成员变更协调器，每次仅允许增删 1 名成员(|new-cur|<=1, new>=1)且必须获旧配置法定多数确认。
 
@@ -11,7 +11,7 @@ Raft 单节点成员变更协调器，每次仅允许增删 1 名成员(|new-cur
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import distributed_membership;`：
 
 ```sh
-k add kense-labs/k-distributed-membership --version "^0.1.0"
+k add kense-labs/k-distributed-membership --version "^0.1.1"
 k lock
 k audit
 ```
