@@ -15,13 +15,13 @@ struct MemberChange {
     epoch:   i64  = 0,
 }
 
-fn membership_diagnostic(rc: i64) -> const u8[:] {
+inline fn membership_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "only single-member add/remove allowed per transition"; }
     return "lost majority quorum confirmation; config unchanged";
 }
 
-fn change_members(cfg: ClusterConfig&, target_members: i64, acks: i64) -> MemberChange {
+inline fn change_members(cfg: ClusterConfig&, target_members: i64, acks: i64) -> MemberChange {
     if cfg.members <= 0 || target_members <= 0 || abs(target_members - cfg.members) != 1 {
         return MemberChange { ok: false, rc: 1, members: cfg.members, epoch: cfg.epoch };
     }
